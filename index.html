@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>RISC Assembler</title>
+</head>
+
+<body>
+
+<h2>Upload Assembly File</h2>
+
+<input type="file" id="fileInput">
+<button onclick="uploadFile()">Assemble</button>
+
+
+
+<h3>Hex Output</h3>
+<pre id="hexOutput"></pre>
+
+<script>
+
+function uploadFile(){
+
+    const fileInput = document.getElementById("fileInput");
+
+    if(!fileInput.files.length){
+        alert("Select a file");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("assembly", fileInput.files[0]);
+
+    fetch("/upload",{
+        method:"POST",
+        body:formData
+    })
+    .then(res => res.json())
+    .then(data => {
+    
+        document.getElementById("hexOutput").textContent = data.hex;
+    })
+    .catch(err => console.log(err));
+
+}
+
+</script>
+
+</body>
+</html>
